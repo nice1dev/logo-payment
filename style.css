@@ -1,0 +1,102 @@
+/* ปรับค่าหลักได้ที่นี่ */
+.logo-carousel {
+  --speed: 30s;          /* ยิ่งมาก = ช้าลง */
+  --logo-width: 160px;   /* ความกว้างต่อโลโก้ */
+  --logo-height: 80px;   /* ความสูงต่อโลโก้ */
+  --gap: 10px;           /* ระยะห่างซ้าย-ขวาของโลโก้ */
+
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #ffffff;
+  padding: 40px 0;
+
+  /* ขอบซีดสองข้าง */
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: calc(var(--logo-width) * 16);  /* 8 โลโก้ x 2 ชุด */
+  animation: scroll var(--speed) linear infinite;
+}
+
+.logo-set {
+  display: flex;
+  min-width: calc(var(--logo-width) * 8);
+}
+
+.logo-item {
+  width: var(--logo-width);
+  height: var(--logo-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 var(--gap);
+  transition: all 0.3s ease;
+
+  /* เทาเริ่มต้น */
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+.logo-item:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.logo-item img {
+  max-width: 50%;
+  max-height: 80%;
+  object-fit: contain;
+}
+
+/* แอนิเมชันเลื่อนต่อเนื่องเท่าความกว้างชุดแรก (8 โลโก้) */
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(calc(-1 * var(--logo-width) * 8)); }
+}
+
+/* มือถือ: ปรับขนาดและความเร็วให้เหมาะสม */
+@media (max-width: 768px) {
+  .logo-carousel {
+    --speed: 30s; 
+    --logo-width: 120px;
+    --logo-height: 60px;
+    padding: 20px 0;
+  }
+  .logo-item { margin: 0 15px; }
+}
+
+@media (max-width: 480px) {
+  .logo-carousel {
+    --speed: 25s;
+    --logo-width: 100px;
+    --logo-height: 50px;
+  }
+  .logo-item { margin: 0 10px; }
+}
+
+/* เคารพ prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .logo-track {
+    animation: none;
+  }
+  .logo-carousel {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .logo-track {
+    width: auto;
+    min-width: 100%;
+    justify-content: center;
+    gap: 20px;
+    padding: 0 20px;
+  }
+  .logo-set:nth-child(2) {
+    display: none; /* ไม่ต้องใช้ชุดซ้ำเมื่อไม่เล่นแอนิเมชัน */
+  }
+}
